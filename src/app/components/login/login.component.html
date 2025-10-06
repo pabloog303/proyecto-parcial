@@ -1,0 +1,56 @@
+<div class="container-fluid p-0">
+  <header class="bg-dark text-white p-3 text-center position-relative">
+    <h1 class="display-6">Login</h1>
+  </header>
+
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg p-4 border-0">
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+          
+          <div class="mb-3">
+            <label for="username" class="form-label">Usuario</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="username" 
+              name="username" 
+              [(ngModel)]="username"
+              required
+            >
+            <div 
+              *ngIf="submitted && !username.trim()" 
+              class="text-danger text-end small mt-1 fw-bold"
+            >
+              El valor de usuario no puede estar vacío.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Clave</label>
+            <input 
+              type="password" 
+              class="form-control" 
+              id="password" 
+              name="password" 
+              [(ngModel)]="password"
+              required
+            >
+            <div 
+              *ngIf="submitted && !password.trim()" 
+              class="text-danger text-end small mt-1 fw-bold"
+            >
+              El valor de clave no puede estar vacío.
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary mt-3">
+              Ingresar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

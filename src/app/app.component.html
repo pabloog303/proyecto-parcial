@@ -1,0 +1,15 @@
+<app-login 
+  *ngIf="!isLoggedIn" 
+  (loginSuccess)="handleLoginSuccess($event)"> 
+</app-login>
+
+<div class="container-fluid p-0" *ngIf="isLoggedIn && username">
+  
+  <header class="bg-dark text-white p-3">
+    <h1 class="h4">Hola: {{ username }}</h1>
+  </header>
+
+  <div class="p-3">
+    <app-menu></app-menu>
+  </div>
+</div>
